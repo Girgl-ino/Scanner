@@ -333,14 +333,51 @@
   }
   var MERK = ["Abschreiben (4 L)", "Briefaufbau", "Nach der Anrede", "du / dein / dir", "Höflich schreiben", "Komma (Könige)", "Nebensatz vorn", "das / dass", "ß oder ss", "Nomen groß", "Dativ (wem?)", "Zeit im Brief", "Wörtliche Rede", "Lebendig schreiben", "Schreib-Sprechen und Ableiten"];
   function merkHtml() {
-    return '<details class="panel pad dt-rules dt-merk"><summary><b>🎧 Merksätze zum Hören</b></summary><p class="dt-sub">Die Nummern sind wie auf deinem ausgedruckten Blatt. Hör einen Merksatz, dann schreibe das Beispiel auf Papier.</p>' +
+    return '<details class="panel pad dt-rules dt-merk"><summary><b>🎧 Persönlicher Brief: Merksätze zum Hören</b></summary><p class="dt-sub">Die Nummern sind wie auf deinem ausgedruckten Blatt. Hör einen Merksatz, dann schreibe das Beispiel auf Papier.</p>' +
       MERK.map(function (t, i) { var n = i + 1, f = (n < 10 ? '0' : '') + n;
         return '<div class="dt-mk"><div class="dt-mkt"><b>' + n + '</b> ' + E(t) + '</div><audio controls preload="none" src="audio/merksatz-' + f + '.mp3"></audio><div class="dt-sub dt-mkx" hidden>Diese Aufnahme ist noch nicht da. Sag Papa Bescheid.</div></div>'; }).join('') + '</details>';
   }
-  function homeHtml() {
+  /* ---------- Fortschritt Persönlicher Brief (von Claude nach Auswertung gepflegt) ---------- */
+  var VERLAUF = [
+    { d: '26.11.', n: 'Probebrief 3', p: 50 },
+    { d: '01.12.', n: 'Probebrief 5A (Opa)', p: 66, i: 8, s: 6, r: 5 },
+    { d: '02.12.', n: 'Probebrief 5C (Felix)', p: 67 }
+  ];
+  var GEUEBT = [
+    ['Aufbau-Blatt 1', '72 %'],
+    ['Übungsblatt 01.12.', 'Wörter alle richtig · Perfekt 6 von 6 · Komma 5 von 5 · das/dass 6 von 8'],
+    ['Eselsbrücken-Training', 'Merkblatt mit 15 Merksätzen, Hörfassung unten'],
+    ['Wörter-Expedition und Diktat', '24 Wörter in 3 Tagen']
+  ];
+  var FOKUS = [
+    ['Rechtschreibung und Zeichensetzung', 'größte Baustelle (5 von 10)', 'Komma nach vorangestelltem Nebensatz (obwohl, als, nachdem), Punkt zwischen Sätzen, Dativ „mit meinem Handy“, Wörter nach Gehör schreiben'],
+    ['Sprache', 'mittel (6 von 10)', 'eine Zeitform durchhalten, wörtliche Rede, lebendige Verben und genaue Wörter statt „und dann“'],
+    ['Inhalt und Aufbau', 'Stärke (8 von 10)', 'Briefaufbau halten, „wie es mir geht“ nicht vergessen']
+  ];
+  function verlaufSvg() {
+    var W = 560, H = 190, L = 36, B = 28, T = 12, n = VERLAUF.length, step = (W - L - 20) / (n - 1 || 1);
+    function y(v) { return H - B - (H - B - T) * v / 100; }
+    var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Prozent in den Probebriefen">';
+    [0, 50, 80, 100].forEach(function (v) { g += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 80 ? 'var(--ok,#2a9d5c)' : 'var(--line)') + '" stroke-dasharray="' + (v === 80 ? '5 4' : '0') + '"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + v + '</text>'; });
+    var pts = VERLAUF.map(function (e, i) { return [L + 10 + step * i, y(e.p), e]; });
+    g += '<polyline fill="none" stroke="var(--accent,#4a5bd4)" stroke-width="3" points="' + pts.map(function (q) { return q[0] + ',' + q[1]; }).join(' ') + '"/>';
+    pts.forEach(function (q) { g += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5" fill="var(--accent,#4a5bd4)"/><text x="' + q[0] + '" y="' + (q[1] - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">' + q[2].p + ' %</text><text x="' + q[0] + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="var(--muted)">' + E(q[2].d) + '</text>'; });
+    return g + '<text x="' + W + '" y="' + (y(80) - 5) + '" text-anchor="end" font-size="10.5" fill="var(--ok,#2a9d5c)">Ziel 80 %</text></svg>';
+  }
+  function fortschrittHtml() {
+    var a = VERLAUF[0].p, b = VERLAUF[VERLAUF.length - 1].p;
+    var h = '<div class="panel pad"><h2>Persönlicher Brief: Mein Fortschritt</h2><p class="dt-sub">Prozent wie in der Schule: Inhalt und Sprache zählen je 4-fach, Rechtschreibung 2-fach. Die Prozente sind Übungswerte und keine Schulnoten.</p><div class="chart">' + verlaufSvg() + '</div>';
+    h += '<p><b>Tendenz:</b> von ' + a + ' % auf ' + b + ' % (<b>+' + (b - a) + ' Punkte</b>). Der Sprung kam zwischen Probebrief 3 und 5A. Jetzt stockt es bei ' + b + ' %, weil die Rechtschreibung die meisten Punkte kostet. Ziel: 80 %.</p></div>';
+    h += '<div class="panel pad"><h3>Wo setzen wir an?</h3>' + FOKUS.map(function (x, i) { return '<div class="dt-sk" style="display:block;margin:8px 0"><b>' + (i + 1) + '. ' + E(x[0]) + '</b> · ' + E(x[1]) + '<div class="dt-sub">' + E(x[2]) + '</div></div>'; }).join('') + '</div>';
+    h += '<div class="panel pad"><h3>Das haben wir geübt</h3>' + GEUEBT.map(function (x) { return '<div class="dt-sk" style="display:block;margin:6px 0"><b>' + E(x[0]) + '</b><div class="dt-sub">' + E(x[1]) + '</div></div>'; }).join('') + '</div>';
+    return h;
+  }
+  function weiteresTraining(inner, open) { return '<details class="panel pad dt-rules"' + (open ? ' open' : '') + '><summary><b>Weiteres Training (Wochenplan, Erfolge)</b></summary>' + inner + '</details>'; }
+  function homeHtml() { return fortschrittHtml() + merkHtml().replace('<details class="panel', '<details open class="panel') + weiteresTraining(homeHtmlOld(), !!openSheetKey() || tab !== 'home'); }
+  function parentHtml() { return fortschrittHtml() + merkHtml().replace('<details class="panel', '<details open class="panel') + weiteresTraining(parentHtmlOld(), !!openSheetKey()); }
+  function homeHtmlOld() {
     var u = DT.nextUnit(st), today = C.today(), h = '', ok = openSheetKey();
     var dn = doneToday(), name = C.name();
-    h += merkHtml().replace('<details class="panel','<details open class="panel');
     h += '<div class="panel pad dt-hero"><div><h2>Deutsch üben' + (name ? ', ' + E(name) : '') + '</h2><p class="dt-sub">Jeden Tag etwa 20 Minuten. Du schreibst auf Papier. <span class="pill">Stufe ' + DT.levelFor(st) + '</span></p></div><div class="dt-streak" title="Tage in Folge"><b>' + streak() + '</b><span>🔥 Tage</span></div></div>';
     if (ok) {
       var orec = st.days[ok];
@@ -384,10 +421,9 @@
     return s + '<div class="dt-leg"><span><i style="background:var(--g3);opacity:.5"></i>Punkte (von 20)</span><span><i style="background:var(--accent)"></i>Rechtschreibung (Linie, 0 bis 100 %)</span><span><i style="background:var(--ok)"></i>Grammatik (Linie)</span></div>';
   }
   function pct(o) { return o.n ? Math.round(o.f / o.n * 100) + ' %' : '–'; }
-  function parentHtml() {
+  function parentHtmlOld() {
     var us = stats(), h = '', nextU = DT.nextUnit(st), today = C.today();
     h += corrHtml();
-    h += merkHtml().replace('<details class="panel','<details open class="panel');
     h += '<div class="panel pad"><h2>Deutschtraining: ' + E(C.name() || 'Anwender') + '</h2><p class="dt-sub">Die Punkte sind keine Schulnoten und beeinflussen den Notendurchschnitt nicht.</p>';
     var wkDone = DT.WEEKS[0].days.filter(function (d, i) { return unitDone('w1d' + (i + 1)); }).length;
     h += '<div class="tiles"><div class="tile"><div class="k">Tage geübt</div><div class="v">' + us.days.filter(function (d) { return !d.rep; }).length + '</div><div class="s">Woche 1: ' + wkDone + ' von 5</div></div>' +
