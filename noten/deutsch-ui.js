@@ -346,11 +346,12 @@
   var GEUEBT = [
     ['Aufbau-Blatt 1', '72 %'],
     ['Übungsblatt 01.12.', 'Wörter alle richtig · Perfekt 6 von 6 · Komma 5 von 5 · das/dass 6 von 8'],
+    ['Eselsbrücken-Heft Teil A bis E (03.12.)', 'Briefbausteine 7 von 7 · Eselsbrücke Briefaufbau aus dem Kopf richtig · Abschreiben 3 Fehler (Ziel 0) · Höflich überarbeiten gut, aber „Hallo“, „voll happy“ und „Viele liebe Grüße“ noch offen · Du/Dir/Sie stark · Anschaulich beschreiben: Technik sehr gut, Thema verfehlt'],
     ['Eselsbrücken-Training', 'Merkblatt mit 15 Merksätzen, Hörfassung unten'],
     ['Wörter-Expedition und Diktat', '24 Wörter in 3 Tagen']
   ];
   var FOKUS = [
-    ['Rechtschreibung und Zeichensetzung', 'größte Baustelle (5 von 10)', 'Komma nach vorangestelltem Nebensatz (obwohl, als, nachdem), Punkt zwischen Sätzen, Dativ „mit meinem Handy“, Wörter nach Gehör schreiben'],
+    ['Rechtschreibung und Zeichensetzung', 'größte Baustelle (5 von 10)', 'Komma nach vorangestelltem Nebensatz (obwohl, als, nachdem), Punkt zwischen Sätzen, Dativ „mit meinem Handy“, Wörter nach Gehör schreiben. Neu: beim Abschreiben mit dem Finger Buchstabe für Buchstabe nachlesen (3 Fehler trotz „Ja“ im Selbsttest)'],
     ['Sprache', 'mittel (6 von 10)', 'eine Zeitform durchhalten, wörtliche Rede, lebendige Verben und genaue Wörter statt „und dann“'],
     ['Inhalt und Aufbau', 'Stärke (8 von 10)', 'Briefaufbau halten, „wie es mir geht“ nicht vergessen']
   ];
