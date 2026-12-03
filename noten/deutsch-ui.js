@@ -346,7 +346,7 @@
   var GEUEBT = [
     ['Aufbau-Blatt 1', '72 %'],
     ['Übungsblatt 01.12.', 'Wörter alle richtig · Perfekt 6 von 6 · Komma 5 von 5 · das/dass 6 von 8'],
-    ['Eselsbrücken-Heft Teil A bis E (03.12.)', 'Briefbausteine 7 von 7 · Eselsbrücke Briefaufbau aus dem Kopf richtig · Abschreiben 3 Fehler (Ziel 0) · Höflich überarbeiten gut, aber „Hallo“, „voll happy“ und „Viele liebe Grüße“ noch offen · Du/Dir/Sie stark · Anschaulich beschreiben: Technik sehr gut, Thema verfehlt'],
+    ['Eselsbrücken-Heft Teil A bis E (03.12.)', 'ca. 66 % (Schätzung: Inhalt 7, Sprache 7, Rechtschreibung 5) · Briefbausteine 7 von 7 · Eselsbrücke Briefaufbau aus dem Kopf richtig · Abschreiben 3 Fehler (Ziel 0) · Höflich überarbeiten gut, aber „Hallo“, „voll happy“ und „Viele liebe Grüße“ noch offen · Du/Dir/Sie stark · Anschaulich beschreiben: Technik sehr gut, Thema verfehlt'],
     ['Eselsbrücken-Training', 'Merkblatt mit 15 Merksätzen, Hörfassung unten'],
     ['Wörter-Expedition und Diktat', '24 Wörter in 3 Tagen']
   ];
