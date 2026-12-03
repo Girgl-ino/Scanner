@@ -340,6 +340,7 @@
   function homeHtml() {
     var u = DT.nextUnit(st), today = C.today(), h = '', ok = openSheetKey();
     var dn = doneToday(), name = C.name();
+    h += merkHtml().replace('<details class="panel','<details open class="panel');
     h += '<div class="panel pad dt-hero"><div><h2>Deutsch üben' + (name ? ', ' + E(name) : '') + '</h2><p class="dt-sub">Jeden Tag etwa 20 Minuten. Du schreibst auf Papier. <span class="pill">Stufe ' + DT.levelFor(st) + '</span></p></div><div class="dt-streak" title="Tage in Folge"><b>' + streak() + '</b><span>🔥 Tage</span></div></div>';
     if (ok) {
       var orec = st.days[ok];
@@ -360,7 +361,6 @@
     h += '<div class="panel pad"><h3>Das kann ich schon sicher</h3>' + (ms.length || mw.length ? '<div class="dt-tags">' + ms.map(function (k) { return '<span class="dt-tag">✓ ' + E(DT.SKILLS[k].n) + '</span>'; }).join('') + mw.map(function (w) { return '<span class="dt-tag w">' + E(w) + '</span>'; }).join('') + '</div>' : '<p class="dt-sub">Hier sammelst du, was du sicher kannst. Das füllt sich mit jedem Tag.</p>') + '</div>';
     h += '<div class="panel pad"><h3>Meine Erfolge</h3><div class="dt-badges">' + badges().map(function (b) { return '<div class="dt-badge' + (b.on ? ' on' : '') + '"><span>' + b.e + '</span>' + E(b.n) + '</div>'; }).join('') + '</div></div>';
     h += '<p class="dt-sub dt-pad">Papa sieht, wie du übst. So kann er dir helfen. Mit deinen Schulnoten hat das nichts zu tun.</p>';
-    h += merkHtml();
     h += '<details class="panel pad dt-rules"><summary><b>📖 Regeln zum Nachschlagen</b></summary>' + DT.RULES.map(function (g) { return '<h3>' + E(g.t) + '</h3><ul>' + g.r.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>'; }).join('') + '</details>';
     return h;
   }
@@ -387,6 +387,7 @@
   function parentHtml() {
     var us = stats(), h = '', nextU = DT.nextUnit(st), today = C.today();
     h += corrHtml();
+    h += merkHtml().replace('<details class="panel','<details open class="panel');
     h += '<div class="panel pad"><h2>Deutschtraining: ' + E(C.name() || 'Anwender') + '</h2><p class="dt-sub">Die Punkte sind keine Schulnoten und beeinflussen den Notendurchschnitt nicht.</p>';
     var wkDone = DT.WEEKS[0].days.filter(function (d, i) { return unitDone('w1d' + (i + 1)); }).length;
     h += '<div class="tiles"><div class="tile"><div class="k">Tage geübt</div><div class="v">' + us.days.filter(function (d) { return !d.rep; }).length + '</div><div class="s">Woche 1: ' + wkDone + ' von 5</div></div>' +
