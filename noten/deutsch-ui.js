@@ -358,16 +358,16 @@
     var W = 560, H = 190, L = 36, B = 28, T = 12, n = VERLAUF.length, step = (W - L - 20) / (n - 1 || 1);
     function y(v) { return H - B - (H - B - T) * v / 100; }
     var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Prozent in den Probebriefen">';
-    [0, 50, 80, 100].forEach(function (v) { g += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 80 ? 'var(--ok,#2a9d5c)' : 'var(--line)') + '" stroke-dasharray="' + (v === 80 ? '5 4' : '0') + '"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + v + '</text>'; });
+    [0, 50, 73, 80, 100].forEach(function (v) { g += '<line x1="' + L + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + (v === 80 || v === 73 ? 'var(--ok,#2a9d5c)' : 'var(--line)') + '" stroke-dasharray="' + (v === 80 || v === 73 ? '5 4' : '0') + '"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + v + '</text>'; });
     var pts = VERLAUF.map(function (e, i) { return [L + 10 + step * i, y(e.p), e]; });
     g += '<polyline fill="none" stroke="var(--accent,#4a5bd4)" stroke-width="3" points="' + pts.map(function (q) { return q[0] + ',' + q[1]; }).join(' ') + '"/>';
     pts.forEach(function (q) { g += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="5" fill="var(--accent,#4a5bd4)"/><text x="' + q[0] + '" y="' + (q[1] - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">' + q[2].p + ' %</text><text x="' + q[0] + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="var(--muted)">' + E(q[2].d) + '</text>'; });
-    return g + '<text x="' + W + '" y="' + (y(80) - 5) + '" text-anchor="end" font-size="10.5" fill="var(--ok,#2a9d5c)">Ziel 80 %</text></svg>';
+    return g + '<text x="' + W + '" y="' + (y(80) - 4) + '" text-anchor="end" font-size="10.5" fill="var(--ok,#2a9d5c)">Ziel: solide 2 (ca. 80 %)</text><text x="' + W + '" y="' + (y(73) + 12) + '" text-anchor="end" font-size="10.5" fill="var(--muted)">Note 2 beginnt ca. 73 %</text></svg>';
   }
   function fortschrittHtml() {
     var a = VERLAUF[0].p, b = VERLAUF[VERLAUF.length - 1].p;
     var h = '<div class="panel pad"><h2>Persönlicher Brief: Mein Fortschritt</h2><p class="dt-sub">Prozent wie in der Schule: Inhalt und Sprache zählen je 4-fach, Rechtschreibung 2-fach. Die Prozente sind Übungswerte und keine Schulnoten.</p><div class="chart">' + verlaufSvg() + '</div>';
-    h += '<p><b>Tendenz:</b> von ' + a + ' % auf ' + b + ' % (<b>+' + (b - a) + ' Punkte</b>). Der Sprung kam zwischen Probebrief 3 und 5A. Jetzt stockt es bei ' + b + ' %, weil die Rechtschreibung die meisten Punkte kostet. Ziel: 80 %.</p></div>';
+    h += '<p><b>Tendenz:</b> von ' + a + ' % auf ' + b + ' % (<b>+' + (b - a) + ' Punkte</b>). Der Sprung kam zwischen Probebrief 3 und 5A. Jetzt stockt es bei ' + b + ' %, weil die Rechtschreibung die meisten Punkte kostet. <b>Ziel: eine solide 2</b> (ca. 80 %). Bis zur Note 2 fehlen noch etwa ' + (73 - b) + ' Punkte, bis zur soliden 2 etwa ' + (80 - b) + '. Der Notenschlüssel ist ein Beispielwert, den echten kennt nur die Lehrerin.</p></div>';
     h += '<div class="panel pad"><h3>Wo setzen wir an?</h3>' + FOKUS.map(function (x, i) { return '<div class="dt-sk" style="display:block;margin:8px 0"><b>' + (i + 1) + '. ' + E(x[0]) + '</b> · ' + E(x[1]) + '<div class="dt-sub">' + E(x[2]) + '</div></div>'; }).join('') + '</div>';
     h += '<div class="panel pad"><h3>Das haben wir geübt</h3>' + GEUEBT.map(function (x) { return '<div class="dt-sk" style="display:block;margin:6px 0"><b>' + E(x[0]) + '</b><div class="dt-sub">' + E(x[1]) + '</div></div>'; }).join('') + '</div>';
     return h;
