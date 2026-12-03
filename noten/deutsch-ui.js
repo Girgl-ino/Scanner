@@ -331,6 +331,12 @@
       }).join('') + '</div></div>';
     }).join('');
   }
+  var MERK = ["Abschreiben (4 L)", "Briefaufbau", "Nach der Anrede", "du / dein / dir", "Höflich schreiben", "Komma (Könige)", "Nebensatz vorn", "das / dass", "ß oder ss", "Nomen groß", "Dativ (wem?)", "Zeit im Brief", "Wörtliche Rede", "Lebendig schreiben", "Schreib-Sprechen und Ableiten"];
+  function merkHtml() {
+    return '<details class="panel pad dt-rules dt-merk"><summary><b>🎧 Merksätze zum Hören</b></summary><p class="dt-sub">Die Nummern sind wie auf deinem ausgedruckten Blatt. Hör einen Merksatz, dann schreibe das Beispiel auf Papier.</p>' +
+      MERK.map(function (t, i) { var n = i + 1, f = (n < 10 ? '0' : '') + n;
+        return '<div class="dt-mk"><div class="dt-mkt"><b>' + n + '</b> ' + E(t) + '</div><audio controls preload="none" src="audio/merksatz-' + f + '.mp3"></audio><div class="dt-sub dt-mkx" hidden>Diese Aufnahme ist noch nicht da. Sag Papa Bescheid.</div></div>'; }).join('') + '</details>';
+  }
   function homeHtml() {
     var u = DT.nextUnit(st), today = C.today(), h = '', ok = openSheetKey();
     var dn = doneToday(), name = C.name();
@@ -354,6 +360,7 @@
     h += '<div class="panel pad"><h3>Das kann ich schon sicher</h3>' + (ms.length || mw.length ? '<div class="dt-tags">' + ms.map(function (k) { return '<span class="dt-tag">✓ ' + E(DT.SKILLS[k].n) + '</span>'; }).join('') + mw.map(function (w) { return '<span class="dt-tag w">' + E(w) + '</span>'; }).join('') + '</div>' : '<p class="dt-sub">Hier sammelst du, was du sicher kannst. Das füllt sich mit jedem Tag.</p>') + '</div>';
     h += '<div class="panel pad"><h3>Meine Erfolge</h3><div class="dt-badges">' + badges().map(function (b) { return '<div class="dt-badge' + (b.on ? ' on' : '') + '"><span>' + b.e + '</span>' + E(b.n) + '</div>'; }).join('') + '</div></div>';
     h += '<p class="dt-sub dt-pad">Papa sieht, wie du übst. So kann er dir helfen. Mit deinen Schulnoten hat das nichts zu tun.</p>';
+    h += merkHtml();
     h += '<details class="panel pad dt-rules"><summary><b>📖 Regeln zum Nachschlagen</b></summary>' + DT.RULES.map(function (g) { return '<h3>' + E(g.t) + '</h3><ul>' + g.r.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>'; }).join('') + '</details>';
     return h;
   }
@@ -676,7 +683,7 @@
     init: function (ctx) {
       C = ctx; el = ctx.el;
       var cached = lsGet('dtcache:' + C.studentUid); if (cached && cached.v === 1) { st = Object.assign(emptyState(), cached); }
-      el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('keydown', onKey);
+      el.addEventListener('error', function (e) { var a = e.target; if (a && a.tagName === 'AUDIO') { var x = a.parentNode.querySelector('.dt-mkx'); if (x) x.hidden = false; } }, true); el.addEventListener('play', function (e) { var a = e.target; if (a && a.tagName === 'AUDIO') el.querySelectorAll('audio').forEach(function (o) { if (o !== a) o.pause(); }); }, true); el.addEventListener('click', onClick); el.addEventListener('input', onInput); el.addEventListener('keydown', onKey);
     },
     /* Daten vom Server (Snapshot); data kann null sein (noch nichts gespeichert) */
     setData: function (data, failed) {
